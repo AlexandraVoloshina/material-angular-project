@@ -1,44 +1,192 @@
-<div class="filter-class">
-  <mat-form-field appearance="outline">
-    <mat-label>Filter Table</mat-label>
-    <input #input matInput placeholder="search" (keyup)="applyFilter($event)">
-  </mat-form-field>
+<div class="main-block">
+  <div class="left-block">
+    <aside class="sidebar">
+      <div class="workspace-card">
+        <div class="workspace-left">
+          <div class="workspace-avatar">DA</div>
+
+          <div class="workspace-info">
+            <h2>Data Analytics</h2>
+            <span>Member</span>
+          </div>
+        </div>
+
+        <div class="workspace-arrow">
+          ⌄
+        </div>
+      </div>
+
+      <nav class="menu">
+        <a href="#" class="menu-item">
+          <span class="icon">⌂</span>
+          <span>Overview</span>
+        </a>
+
+        <a href="#" class="menu-item active">
+          <span class="icon">▣</span>
+          <span>Details</span>
+        </a>
+
+        <a href="#" class="menu-item">
+          <span class="icon">⚙</span>
+          <span>Settings</span>
+        </a>
+      </nav>
+
+      <div class="menu-section">
+        <p class="section-title">Shortcuts</p>
+
+        <a href="#" class="menu-item">
+          <span class="icon">⊕</span>
+          <span>Add new user</span>
+        </a>
+
+        <a href="#" class="menu-item">
+          <span class="icon">◫</span>
+          <span>Workspace usage</span>
+        </a>
+
+        <a href="#" class="menu-item">
+          <span class="icon">⌘</span>
+          <span>Cost spend control</span>
+        </a>
+      </div>
+
+      <div class="menu-section">
+        <p class="section-title">External links</p>
+
+        <a href="#" class="menu-item">
+          <span class="icon">↗</span>
+          <span>Get this template</span>
+        </a>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="user">
+          <div class="user-avatar">ES</div>
+
+          <span>Emma Stone</span>
+        </div>
+
+        <button class="dots-btn">⋮</button>
+      </div>
+    </aside>
+  </div>
+  <div class="dashboard-layout">
+
+  <!-- RIGHT CONTENT -->
+  <main class="content">
+
+    <mat-card class="dashboard-card">
+
+      <div class="page-header">
+        <div class="page-header-title">
+          <h1>Posts Dashboard</h1>
+          <p>Manage and filter data easily</p>
+        </div>
+
+        <button mat-raised-button color="primary" class="btn-add">
+          Add Post
+        </button>
+      </div>
+
+      <!-- FILTER -->
+      <div class="filter-wrapper">
+        <mat-form-field appearance="outline" class="filter-input">
+          <mat-label>Search posts</mat-label>
+
+          <input
+            matInput
+            (keyup)="applyFilter($event)"
+            placeholder="Type to search..."
+          >
+
+          <mat-icon matSuffix>search</mat-icon>
+        </mat-form-field>
+      </div>
+
+      <!-- TABLE -->
+      <div class="table-wrapper">
+
+        <table
+          mat-table
+          matSort
+          [dataSource]="dataSource"
+          class="custom-table"
+        >
+
+          <!-- ID -->
+          <ng-container matColumnDef="id">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>
+              ID
+            </th>
+
+            <td mat-cell *matCellDef="let row">
+              #{{ row.id }}
+            </td>
+          </ng-container>
+
+          <!-- USER ID -->
+          <ng-container matColumnDef="userId">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>
+              User
+            </th>
+
+            <td mat-cell *matCellDef="let row">
+              <mat-chip color="primary" selected>
+                {{ row.userId }}
+              </mat-chip>
+            </td>
+          </ng-container>
+
+          <!-- TITLE -->
+          <ng-container matColumnDef="title">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>
+              Title
+            </th>
+
+            <td mat-cell *matCellDef="let row">
+              <span class="title-cell">
+                {{ row.title }}
+              </span>
+            </td>
+          </ng-container>
+
+          <!-- BODY -->
+          <ng-container matColumnDef="body">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>
+              Description
+            </th>
+
+            <td mat-cell *matCellDef="let row">
+              <span class="body-cell">
+                {{ row.body }}
+              </span>
+            </td>
+          </ng-container>
+
+          <tr
+            mat-header-row
+            *matHeaderRowDef="dislpayedColumn"
+          ></tr>
+
+          <tr
+            mat-row
+            *matRowDef="let row; columns: dislpayedColumn"
+          ></tr>
+
+        </table>
+
+      </div>
+
+      <mat-paginator
+        [pageSizeOptions]="[5, 10, 50, 100]"
+      ></mat-paginator>
+
+    </mat-card>
+
+  </main>
+
 </div>
 
-<div class="mat-elevation-z8">
-  <table mat-table matSort [dataSource]="dataSource">
-
-    <ng-container matColumnDef="id">
-      <th mat-header-cell *matHeaderCellDef mat-sort-header>ID</th>
-      <td mat-cell *matCellDef="let row">{{row.id}}</td>
-    </ng-container>
-
-    <ng-container matColumnDef="userId">
-      <th mat-header-cell *matHeaderCellDef mat-sort-header>User ID</th>
-      <td mat-cell *matCellDef="let row">{{row.userId}}</td>
-    </ng-container>
-
-    <ng-container matColumnDef="title">
-      <th mat-header-cell *matHeaderCellDef mat-sort-header>Title</th>
-      <td mat-cell *matCellDef="let row">{{row.title}}</td>
-    </ng-container>
-
-    <ng-container matColumnDef="body">
-      <th mat-header-cell *matHeaderCellDef mat-sort-header>Body</th>
-      <td mat-cell *matCellDef="let row">{{row.body}}</td>
-    </ng-container>
-
-    <tr mat-header-row *matHeaderRowDef="dislpayedColumn"></tr>
-    <tr mat-row *matRowDef="let row; columns: dislpayedColumn"></tr>
-
-    <!--Shows when data does not exist-->
-    <tr *matNoDataRow>
-      <td class="mat-cell" colspan="4">The filter does not match any item in the data for this
-        text "{{input.value}}"
-      </td>
-    </tr>
-
-  </table>
-
-  <mat-paginator [pageSizeOptions]="[5, 10, 50, 100]" aria-label="select page of users"></mat-paginator>
 </div>
